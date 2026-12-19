@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>OpenAPI / Swagger to MCP Server Generator Online (Zero-Dependency Node.js Bundle)</title>
+  <meta name="description" content="Convert any OpenAPI 3.x or Swagger 2.0 (JSON or YAML) specification into a zero-dependency Node.js stdio MCP Server (0 npm packages required) + OpenAI Function Calling test runner in 1 click.">
+  <link rel="alternate" hreflang="en" href="./">
+  <link rel="alternate" hreflang="zh-CN" href="./zh/">
+  <link rel="alternate" hreflang="x-default" href="./">
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+
+<header class="nav">
+  <a class="brand" href="./">🔌 OpenAPI2MCP &amp; Zod <span class="badge">Zero npm Deps · 100% Browser</span></a>
+  <nav class="nav-links">
+    <a href="./" class="active">OpenAPI → MCP Packager</a>
+    <a href="./json-to-zod-pydantic/">JSON → Zod / Pydantic</a>
+    <a href="./zh/">中文版</a>
+    <a class="cta-pill" href="https://ccssb.cc/connect?utm_source=gh-openapi-to-mcp-zod" target="_blank" rel="noopener">🔥 Run MCP Loops at 0.08x GPT-6.3 →</a>
+  </nav>
+</header>
+
+<main class="wrap">
+  <h1>OpenAPI / Swagger (JSON &amp; YAML) → Zero-Dependency MCP Server</h1>
+  <p class="sub">Paste any OpenAPI 3.x or Swagger spec locally in your browser to export a standalone <strong>Node.js 18+ JSON-RPC 2.0 stdio MCP Server</strong> (<code>node server.mjs</code> — <strong>zero <code>npm install</code> dependencies</strong>), Claude Code / Cursor config, and an OpenAI tool-calling benchmark script.</p>
+
+  <div class="preset-bar">
+    <span style="font-size:0.8rem;color:var(--muted);font-weight:600;">Load Sample Spec:</span>
+    <button type="button" class="pill-btn active" onclick="loadSpecPreset('billing_json', this)">📄 OpenAPI 3.0 JSON (Gateway &amp; Sub-Account API)</button>
+    <button type="button" class="pill-btn" onclick="loadSpecPreset('rag_yaml', this)">📝 OpenAPI 3.1 YAML (Vector RAG Service)</button>
+  </div>
+
+  <div class="grid-2">
+    <div class="card">
+      <label for="specIn">Paste OpenAPI / Swagger Specification (JSON or YAML)</label>
+      <div id="errBox" class="err-box"></div>
+      <textarea id="specIn" spellcheck="false"></textarea>
+      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;">
+        <span style="font-size:0.8rem;color:var(--muted);" id="parsedMeta">0 MCP tools detected</span>
+        <a class="btn" href="./json-to-zod-pydantic/">Need JSON → Zod / Pydantic? →</a>
+      </div>
+    </div>
+
+    <div>
+      <div class="card">
+        <label>Detected MCP Tools (<span id="toolCount">0</span> Operations)</label>
+        <div id="epList" class="endpoint-chips"></div>
+
+        <div class="tab-bar">
+          <button type="button" class="tab-btn active" onclick="switchTab('mjs', this)">server.mjs (0-Dep MCP)</button>
+          <button type="button" class="tab-btn" onclick="switchTab('config', this)">mcp_config.json</button>
+          <button type="button" class="tab-btn" onclick="switchTab('runner', this)">agent-test.mjs (0.08x SDK)</button>
+          <button type="button" class="tab-btn" onclick="switchTab('bundle', this)">install.sh (All-in-1 Bundle)</button>
+        </div>
+
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:8px;">
+          <span class="badge cyan" id="fileLabel">server.mjs · Node 18+ Native Fetch + Readline</span>
+          <div style="display:flex;gap:8px;">
+            <button type="button" onclick="copyMcpCode(this)">📋 Copy File</button>
+            <button type="button" class="primary" onclick="downloadBundle()">⬇ Download Bundle (.sh)</button>
+          </div>
+        </div>
+        <textarea id="codeOut" readonly spellcheck="false"></textarea>
+
+        <div class="ad-card">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
+            <strong style="font-size:0.98rem;">⚡ Multi-Tool MCP Agent Loops Burn 10× Input Tokens — Run at 0.08x</strong>
+            <span class="badge">Live 30-Min Pelican IQ Verified</span>
+          </div>
+          <p style="font-size:0.83rem;color:var(--muted);margin:8px 0 10px;">
+            Every MCP server re-injects tool JSON schemas on every turn. Point Claude Code, Codex CLI, Cursor, or your OpenAI SDK runner to <code>https://ccssb.cc/v1</code>: <strong>GPT-6.3 Astra Dedicated Pool (×0.08)</strong> is <code>¥0.64</code> input / <code>¥0.032</code> cached / <code>¥3.20</code> output per 1M tokens (<code>1 Quota = ¥1 CNY</code>, live rates at <a href="https://ccssb.cc/api/pricing" target="_blank" rel="noopener">ccssb.cc/api/pricing</a>).
+          </p>
+          <div style="display:flex;gap:10px;flex-wrap:wrap;">
+            <a class="btn green" href="https://ccssb.cc/connect?utm_source=gh-openapi-to-mcp-zod" target="_blank" rel="noopener">1-Click Connect Claude Code / Cursor →</a>
+            <a class="btn" href="https://ccssb.cc/pelican?utm_source=gh-openapi-to-mcp-zod" target="_blank" rel="noopener">Verify Live Function-Calling IQ</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <section class="faq">
+    <h2>Zero-Dependency OpenAPI to MCP Server — FAQ</h2>
+    <details open>
+      <summary>Why generate a zero-dependency Node.js stdio MCP server instead of requiring npm install?</summary>
+      <p style="color:var(--muted);font-size:0.9rem;">MCP over <code>stdio</code> is clean newline-delimited JSON-RPC 2.0 (<code>initialize</code>, <code>tools/list</code>, <code>tools/call</code>). By compiling your OpenAPI paths and parameter schemas directly into a single <code>server.mjs</code> using Node 18+ built-in <code>node:readline</code> and <code>fetch</code>, your MCP server starts in &lt;30ms with zero supply-chain bloat or broken dependency trees.</p>
+    </details>
+    <details>
+      <summary>Does this converter upload my internal Swagger / OpenAPI spec?</summary>
+      <p style="color:var(--muted);font-size:0.9rem;">No. YAML/JSON parsing, <code>$ref</code> resolution, and code packaging run 100% locally in your browser memory.</p>
+    </details>
+  </section>
+
+  <footer class="footer-note">
+    <span>100% Client-Side OpenAPI 3.x / Swagger Parser · Zero Server Uploads</span>
+    <span><a href="./">OpenAPI → MCP</a> · <a href="./json-to-zod-pydantic/">JSON → Zod/Pydantic</a> · <a href="./zh/">中文版</a> · <a href="https://ccssb.cc/docs/team-orgs-subaccounts/?utm_source=gh-openapi-to-mcp-zod" target="_blank" rel="noopener">Team Sub-Accounts</a></span>
+  </footer>
+</main>
+
+<script src="./schema-engine.js"></script>
+<script>
+let activeTab = "mjs";
+let lastParsed = null;
+let generatedFiles = { mjs: "", config: "", runner: "", bundle: "" };
+
+function loadSpecPreset(key, btn) {
+  document.querySelectorAll(".pill-btn").forEach((b) => b.classList.remove("active"));
+  if (btn) btn.classList.add("active");
+  document.getElementById("specIn").value = OpenApiMcpZod.OPENAPI_PRESETS[key];
+  compileSpec();
+}
+
+function switchTab(tab, btn) {
+  activeTab = tab;
+  document.querySelectorAll(".tab-btn").forEach((b) => b.classList.remove("active"));
+  if (btn) btn.classList.add("active");
+  renderActiveTab();
+}
+
+function renderActiveTab() {
+  const labels = {
+    mjs: "server.mjs · Zero-Dependency Node 18+ Stdio MCP",
+    config: "mcp_config.json · Paste into Claude Code / Cursor / Desktop",
+    runner: "agent-test.mjs · OpenAI SDK Function-Calling via https://ccssb.cc/v1",
+    bundle: "install.sh · Self-Extracting 1-Command MCP Package"
+  };
+  document.getElementById("fileLabel").textContent = labels[activeTab] || "";
+  document.getElementById("codeOut").value = generatedFiles[activeTab] || "";
+}
+
+function compileSpec() {
+  const raw = document.getElementById("specIn").value;
+  const errBox = document.getElementById("errBox");
+  try {
+    const obj = OpenApiMcpZod.parseYamlOrJson(raw);
+    const parsed = OpenApiMcpZod.parseOpenApiToTools(obj);
+    lastParsed = parsed;
+    errBox.style.display = "none";
+
+    document.getElementById("parsedMeta").textContent =
+      `${parsed.title} (v${parsed.version}) · Base: ${parsed.baseUrl}`;
+    document.getElementById("toolCount").textContent = String(parsed.tools.length);
+    document.getElementById("epList").innerHTML = parsed.tools
+      .map((t) => `<span class="ep-chip"><strong>${t.method}</strong> ${t.path} → ${t.name}</span>`)
+      .join("");
+
+    generatedFiles.mjs = OpenApiMcpZod.generateZeroDepNodeMcp(parsed);
+    generatedFiles.config = OpenApiMcpZod.generateMcpClientConfig(parsed);
+    generatedFiles.runner = OpenApiMcpZod.generateOpenAiToolRunner(parsed);
+    generatedFiles.bundle = OpenApiMcpZod.generateShellBundle(parsed);
+    renderActiveTab();
+  } catch (err) {
+    errBox.style.display = "block";
+    errBox.textContent = "Spec Parse Error: " + err.message;
+  }
+}
+
+function copyMcpCode(btn) {
+  navigator.clipboard.writeText(document.getElementById("codeOut").value);
+  const old = btn.textContent;
+  btn.textContent = "✔ Copied!";
+  setTimeout(() => { btn.textContent = old; }, 1400);
+}
+
+function downloadBundle() {
+  if (!lastParsed) return;
+  const blob = new Blob([generatedFiles.bundle], { type: "text/x-shellscript;charset=utf-8" });
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = `install-${lastParsed.serverSlug}-mcp.sh`;
+  a.click();
+  URL.revokeObjectURL(a.href);
+}
+
+document.getElementById("specIn").addEventListener("input", compileSpec);
+loadSpecPreset("billing_json", document.querySelector(".pill-btn"));
+</script>
+</body>
+</html>

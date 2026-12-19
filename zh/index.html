@@ -1,0 +1,187 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>OpenAPI / Swagger 一键转零依赖 MCP Server + JSON 转 Zod / Pydantic 结构化输出生成器</title>
+  <meta name="description" content="纯浏览器免登录 OpenAPI (JSON/YAML) 转零 npm 依赖 Node.js stdio MCP Server 代码包生成器，兼备 JSON 转 TypeScript Zod 与 Python Pydantic v2 结构化输出代码生成（默认内嵌 https://ccssb.cc/v1 0.08x 跑批示例）。">
+  <link rel="alternate" hreflang="en" href="../">
+  <link rel="alternate" hreflang="zh-CN" href="./">
+  <link rel="alternate" hreflang="x-default" href="../">
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body>
+
+<header class="nav">
+  <a class="brand" href="./">🔌 OpenAPI2MCP &amp; Zod 工作台 <span class="badge">零依赖生成 · 纯前端零上传</span></a>
+  <nav class="nav-links">
+    <a href="./" class="active">双合一中文工作台</a>
+    <a href="../">English (OpenAPI→MCP)</a>
+    <a href="../json-to-zod-pydantic/">English (JSON→Zod)</a>
+    <a class="cta-pill" href="https://ccssb.cc/connect?utm_source=gh-openapi-to-mcp-zod" target="_blank" rel="noopener">🔥 0.08x GPT-6.3 函数调用源头池 →</a>
+  </nav>
+</header>
+
+<main class="wrap">
+  <h1>OpenAPI → 零依赖 MCP Server 打包器 + JSON → Zod / Pydantic 生成器</h1>
+  <p class="sub">100% 浏览器内存解析（内网 Swagger / OpenAPI 规范绝不外传）。一键导出无需 <code>npm install</code> 的单文件 <code>server.mjs</code> Stdio MCP 服务端，或生成内嵌 <code>https://ccssb.cc/v1</code> 的 <strong>OpenAI Structured Outputs</strong> 结构化抽取代码。</p>
+
+  <div class="preset-bar">
+    <span style="font-size:0.8rem;color:var(--muted);font-weight:600;">切换工具模式与示例：</span>
+    <button type="button" class="pill-btn active" onclick="setZhMode('mcp', 'billing_json', this)">🔌 模式 1：OpenAPI 3.0 JSON → MCP 打包</button>
+    <button type="button" class="pill-btn" onclick="setZhMode('mcp', 'rag_yaml', this)">📝 模式 1：OpenAPI 3.1 YAML → MCP 打包</button>
+    <button type="button" class="pill-btn" onclick="setZhMode('zod', 'invoice_extract', this)">🧬 模式 2：JSON → Zod (TS) 结构化输出</button>
+    <button type="button" class="pill-btn" onclick="setZhMode('pydantic', 'pr_security_audit', this)">🐍 模式 2：JSON → Pydantic v2 (Python)</button>
+  </div>
+
+  <div class="grid-2">
+    <div class="card">
+      <label for="zhIn" id="inTitle">粘贴 OpenAPI / Swagger 规范（支持 JSON 与 YAML）</label>
+      <div id="errBox" class="err-box"></div>
+      <textarea id="zhIn" spellcheck="false"></textarea>
+      <span style="font-size:0.8rem;color:var(--muted);" id="metaNote">就绪</span>
+    </div>
+
+    <div>
+      <div class="card">
+        <div id="mcpTabsWrap">
+          <div id="epList" class="endpoint-chips"></div>
+          <div class="tab-bar">
+            <button type="button" class="tab-btn active" onclick="switchZhTab('mjs', this)">server.mjs (零依赖 MCP)</button>
+            <button type="button" class="tab-btn" onclick="switchZhTab('config', this)">mcp_config.json</button>
+            <button type="button" class="tab-btn" onclick="switchZhTab('runner', this)">agent-test.mjs (0.08x SDK)</button>
+            <button type="button" class="tab-btn" onclick="switchZhTab('bundle', this)">install.sh (自解压整包)</button>
+          </div>
+        </div>
+
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:8px;">
+          <span class="badge cyan" id="outBadge">server.mjs · Node 18+ 原生运行</span>
+          <div style="display:flex;gap:8px;">
+            <button type="button" onclick="copyZhCode(this)">📋 一键复制代码</button>
+            <button type="button" class="primary" id="dlBtn" onclick="downloadZhBundle()">⬇ 下载 MCP 自解压包 (.sh)</button>
+          </div>
+        </div>
+        <textarea id="zhOut" readonly spellcheck="false"></textarea>
+
+        <div class="ad-card">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
+            <strong style="font-size:0.98rem;">🚀 多工具 MCP 循环与批量结构化抽取：切 0.08x 源头池立省超 90%</strong>
+            <span class="badge">Pelican 30分钟实时测智公开可查</span>
+          </div>
+          <p style="font-size:0.83rem;color:var(--muted);margin:8px 0 10px;">
+            所有生成代码已默认预填 <code>https://ccssb.cc/v1</code>：<strong>GPT-6.3AStra专属分组 (×0.08)</strong> 短档仅 <code>¥0.64</code> 输入 / <code>¥0.032</code> 缓存读 / <code>¥3.20</code> 输出（每百万 Token，`1 额度 = ¥1 CNY`，实时价目见 <a href="https://ccssb.cc/api/pricing" target="_blank" rel="noopener">ccssb.cc/api/pricing</a>）。支持团队主子账号自动补额与企业对公普票（<code>¥3,000</code> 起开）：
+          </p>
+          <div style="display:flex;gap:10px;flex-wrap:wrap;">
+            <a class="btn green" href="https://ccssb.cc/connect?utm_source=gh-openapi-to-mcp-zod" target="_blank" rel="noopener">一键接入 Claude Code / Cursor / SDK →</a>
+            <a class="btn" href="https://ccssb.cc/pelican?utm_source=gh-openapi-to-mcp-zod" target="_blank" rel="noopener">Pelican 实时智商验证</a>
+            <a class="btn" href="https://ccssb.cc/docs/enterprise-billing-invoice/?utm_source=gh-openapi-to-mcp-zod" target="_blank" rel="noopener">企业对公开票说明</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</main>
+
+<script src="../schema-engine.js"></script>
+<script>
+let zhMode = "mcp";
+let zhTab = "mjs";
+let lastMcpParsed = null;
+let mcpFiles = { mjs: "", config: "", runner: "", bundle: "" };
+
+function setZhMode(mode, presetKey, btn) {
+  zhMode = mode;
+  document.querySelectorAll(".pill-btn").forEach((b) => b.classList.remove("active"));
+  if (btn) btn.classList.add("active");
+
+  if (mode === "mcp") {
+    document.getElementById("inTitle").textContent = "粘贴 OpenAPI / Swagger 规范（支持 JSON 与 YAML）";
+    document.getElementById("mcpTabsWrap").style.display = "block";
+    document.getElementById("dlBtn").style.display = "inline-flex";
+    document.getElementById("zhIn").value = OpenApiMcpZod.OPENAPI_PRESETS[presetKey];
+  } else {
+    document.getElementById("inTitle").textContent = "粘贴任意 JSON 样本（自动推导嵌套 Schema 与 0.08x SDK 调用代码）";
+    document.getElementById("mcpTabsWrap").style.display = "none";
+    document.getElementById("dlBtn").style.display = "none";
+    document.getElementById("zhIn").value = JSON.stringify(OpenApiMcpZod.JSON_SCHEMA_PRESETS[presetKey], null, 2);
+  }
+  runZhCompile();
+}
+
+function switchZhTab(tab, btn) {
+  zhTab = tab;
+  document.querySelectorAll(".tab-btn").forEach((b) => b.classList.remove("active"));
+  if (btn) btn.classList.add("active");
+  renderZhMcpTab();
+}
+
+function renderZhMcpTab() {
+  const map = {
+    mjs: "server.mjs · 零 npm 依赖 Node 18+ 原生 Stdio MCP",
+    config: "mcp_config.json · Claude Code / Cursor 配置文件",
+    runner: "agent-test.mjs · 默认内嵌 https://ccssb.cc/v1 调用示例",
+    bundle: "install.sh · 一键生成完整目录自解压脚本"
+  };
+  document.getElementById("outBadge").textContent = map[zhTab] || "";
+  document.getElementById("zhOut").value = mcpFiles[zhTab] || "";
+}
+
+function runZhCompile() {
+  const raw = document.getElementById("zhIn").value;
+  const errBox = document.getElementById("errBox");
+  try {
+    if (zhMode === "mcp") {
+      const obj = OpenApiMcpZod.parseYamlOrJson(raw);
+      const parsed = OpenApiMcpZod.parseOpenApiToTools(obj);
+      lastMcpParsed = parsed;
+      errBox.style.display = "none";
+      document.getElementById("metaNote").textContent =
+        `已识别 ${parsed.tools.length} 个接口工具 · 服务：${parsed.title} (${parsed.baseUrl})`;
+      document.getElementById("epList").innerHTML = parsed.tools
+        .map((t) => `<span class="ep-chip"><strong>${t.method}</strong> ${t.path} → ${t.name}</span>`)
+        .join("");
+      mcpFiles.mjs = OpenApiMcpZod.generateZeroDepNodeMcp(parsed);
+      mcpFiles.config = OpenApiMcpZod.generateMcpClientConfig(parsed);
+      mcpFiles.runner = OpenApiMcpZod.generateOpenAiToolRunner(parsed);
+      mcpFiles.bundle = OpenApiMcpZod.generateShellBundle(parsed);
+      renderZhMcpTab();
+    } else {
+      const parsedJson = JSON.parse(raw);
+      errBox.style.display = "none";
+      document.getElementById("metaNote").textContent = "JSON 解析通过 · 已内嵌 https://ccssb.cc/v1 结构化输出示例";
+      if (zhMode === "zod") {
+        document.getElementById("outBadge").textContent = "TypeScript · Zod + zodResponseFormat";
+        document.getElementById("zhOut").value = OpenApiMcpZod.generateZodFromJson(parsedJson, "StructuredPayload");
+      } else {
+        document.getElementById("outBadge").textContent = "Python · Pydantic v2 BaseModel";
+        document.getElementById("zhOut").value = OpenApiMcpZod.generatePydanticFromJson(parsedJson, "StructuredPayload");
+      }
+    }
+  } catch (err) {
+    errBox.style.display = "block";
+    errBox.textContent = "解析错误：" + err.message;
+  }
+}
+
+function copyZhCode(btn) {
+  navigator.clipboard.writeText(document.getElementById("zhOut").value);
+  const old = btn.textContent;
+  btn.textContent = "✔ 已复制";
+  setTimeout(() => { btn.textContent = old; }, 1400);
+}
+
+function downloadZhBundle() {
+  if (!lastMcpParsed) return;
+  const blob = new Blob([mcpFiles.bundle], { type: "text/x-shellscript;charset=utf-8" });
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = `install-${lastMcpParsed.serverSlug}-mcp.sh`;
+  a.click();
+  URL.revokeObjectURL(a.href);
+}
+
+document.getElementById("zhIn").addEventListener("input", runZhCompile);
+setZhMode("mcp", "billing_json", document.querySelector(".pill-btn"));
+</script>
+</body>
+</html>

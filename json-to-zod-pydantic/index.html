@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>JSON to Zod &amp; Pydantic v2 Generator — OpenAI Structured Outputs Code Builder</title>
+  <meta name="description" content="Paste any JSON sample to generate TypeScript Zod schemas and Python Pydantic v2 models pre-wired for OpenAI Structured Outputs (response_format) in 100% browser memory.">
+  <link rel="alternate" hreflang="en" href="./">
+  <link rel="alternate" hreflang="zh-CN" href="../zh/">
+  <link rel="alternate" hreflang="x-default" href="./">
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body>
+
+<header class="nav">
+  <a class="brand" href="../">🔌 OpenAPI2MCP &amp; Zod <span class="badge">Zero npm Deps · 100% Browser</span></a>
+  <nav class="nav-links">
+    <a href="../">OpenAPI → MCP Packager</a>
+    <a href="./" class="active">JSON → Zod / Pydantic</a>
+    <a href="../zh/">中文版</a>
+    <a class="cta-pill" href="https://ccssb.cc/connect?utm_source=gh-openapi-to-mcp-zod" target="_blank" rel="noopener">🔥 Run Structured Outputs at 0.08x →</a>
+  </nav>
+</header>
+
+<main class="wrap">
+  <h1>JSON → Zod (TypeScript) &amp; Pydantic v2 (Python) Structured Outputs Generator</h1>
+  <p class="sub">Infer nested schemas from any sample JSON payload locally in your browser and export ready-to-run <code>client.beta.chat.completions.parse</code> code pre-configured with <code>https://ccssb.cc/v1</code>.</p>
+
+  <div class="preset-bar">
+    <span style="font-size:0.8rem;color:var(--muted);font-weight:600;">Load Sample JSON:</span>
+    <button type="button" class="pill-btn active" onclick="loadJsonSample('invoice_extract', this)">🧾 Enterprise Invoice Extraction</button>
+    <button type="button" class="pill-btn" onclick="loadJsonSample('pr_security_audit', this)">🛡️ PR Security Audit Report</button>
+  </div>
+
+  <div class="grid-2">
+    <div class="card">
+      <div class="toolbar-row">
+        <div>
+          <label for="rootName">Root Schema / Model Name</label>
+          <input id="rootName" type="text" value="InvoiceExtraction">
+        </div>
+        <div>
+          <label for="targetLang">Target Schema Stack</label>
+          <select id="targetLang">
+            <option value="zod">TypeScript · Zod + zodResponseFormat</option>
+            <option value="pydantic">Python · Pydantic v2 BaseModel</option>
+          </select>
+        </div>
+      </div>
+      <div id="errBox" class="err-box"></div>
+      <label for="jsonIn">Paste Sample JSON Object</label>
+      <textarea id="jsonIn" spellcheck="false"></textarea>
+    </div>
+
+    <div>
+      <div class="card">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:8px;">
+          <label style="margin:0;">Generated Schema + Structured Outputs SDK Code</label>
+          <button type="button" class="primary" onclick="copySchemaOut(this)">📋 Copy Runnable Code</button>
+        </div>
+        <textarea id="schemaOut" readonly spellcheck="false"></textarea>
+
+        <div class="ad-card">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
+            <strong>⚡ Parse Millions of Structured JSON Records at ¥0.64 / 1M Input Tokens</strong>
+            <span class="badge">100% response_format Compatible</span>
+          </div>
+          <p style="font-size:0.83rem;color:var(--muted);margin:8px 0 10px;">
+            Structured data extraction pipelines run high volume. Swap <code>baseURL</code> to <code>https://ccssb.cc/v1</code> to use <strong>GPT-6.3 Astra (0.08x: ¥0.64 in / ¥3.20 out)</strong> or <strong>GPT-6.2 Sol (0.17x: ¥0.34 in / ¥1.70 out)</strong> with 100% strict JSON Schema adherence.
+          </p>
+          <div style="display:flex;gap:10px;flex-wrap:wrap;">
+            <a class="btn green" href="https://ccssb.cc/connect?utm_source=gh-openapi-to-mcp-zod" target="_blank" rel="noopener">Get API Key &amp; Connect →</a>
+            <a class="btn" href="https://ccssb.cc/api/pricing" target="_blank" rel="noopener">Live Pricing JSON</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</main>
+
+<script src="../schema-engine.js"></script>
+<script>
+function loadJsonSample(key, btn) {
+  document.querySelectorAll(".pill-btn").forEach((b) => b.classList.remove("active"));
+  if (btn) btn.classList.add("active");
+  document.getElementById("rootName").value = key === "pr_security_audit" ? "SecurityAuditReport" : "InvoiceExtraction";
+  document.getElementById("jsonIn").value = JSON.stringify(OpenApiMcpZod.JSON_SCHEMA_PRESETS[key], null, 2);
+  compileSchema();
+}
+
+function compileSchema() {
+  const raw = document.getElementById("jsonIn").value;
+  const rootName = document.getElementById("rootName").value || "ExtractedData";
+  const lang = document.getElementById("targetLang").value;
+  const errBox = document.getElementById("errBox");
+  try {
+    const parsed = JSON.parse(raw);
+    errBox.style.display = "none";
+    const out =
+      lang === "zod"
+        ? OpenApiMcpZod.generateZodFromJson(parsed, rootName)
+        : OpenApiMcpZod.generatePydanticFromJson(parsed, rootName);
+    document.getElementById("schemaOut").value = out;
+  } catch (err) {
+    errBox.style.display = "block";
+    errBox.textContent = "Invalid JSON: " + err.message;
+  }
+}
+
+function copySchemaOut(btn) {
+  navigator.clipboard.writeText(document.getElementById("schemaOut").value);
+  const old = btn.textContent;
+  btn.textContent = "✔ Copied!";
+  setTimeout(() => { btn.textContent = old; }, 1400);
+}
+
+document.querySelectorAll("input, select, textarea").forEach((el) => {
+  if (el.id !== "schemaOut") el.addEventListener("input", compileSchema);
+});
+loadJsonSample("invoice_extract", document.querySelector(".pill-btn"));
+</script>
+</body>
+</html>

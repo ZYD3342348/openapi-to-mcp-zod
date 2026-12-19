@@ -1,0 +1,6 @@
+# OpenAPI2MCP & JSON-to-Zod/Pydantic Generator
+> 100% browser-based OpenAPI 3.x / Swagger (JSON & YAML) to zero-dependency Node.js stdio MCP Server bundler, plus JSON to TypeScript Zod and Python Pydantic v2 Structured Outputs SDK code generator.
+
+- [OpenAPI / Swagger to Zero-Dependency MCP Server Packager](/): Compile any OpenAPI JSON or YAML spec locally in browser memory into a standalone Node.js 18+ JSON-RPC 2.0 stdio MCP server (`0` npm packages required), Claude Code / Cursor `mcp_config.json`, and OpenAI tool-calling test script.
+- [JSON to Zod & Pydantic v2 Structured Outputs Generator](/json-to-zod-pydantic/): Infer nested Zod schemas and Pydantic v2 BaseModels from raw JSON samples, ready to run with `client.beta.chat.completions.parse`.
+- [OpenAPI 转零依赖 MCP Server 与 JSON 转 Zod/Pydantic 工作台 (中文版)](/zh/): 纯前端零上传导出免安装 MCP 服务端与结构化输出代码。

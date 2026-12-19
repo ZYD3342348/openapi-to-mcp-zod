@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Deploy script stamps standard sitemaps.org xmlns and final domain -->
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url>
+    <loc>https://zyd3342348.github.io/openapi-to-mcp-zod/</loc>
+    <lastmod>2026-12-19</lastmod>
+  </url>
+  <url>
+    <loc>https://zyd3342348.github.io/openapi-to-mcp-zod/json-to-zod-pydantic/</loc>
+    <lastmod>2026-12-19</lastmod>
+  </url>
+  <url>
+    <loc>https://zyd3342348.github.io/openapi-to-mcp-zod/zh/</loc>
+    <lastmod>2026-12-19</lastmod>
+  </url>
+</urlset>
